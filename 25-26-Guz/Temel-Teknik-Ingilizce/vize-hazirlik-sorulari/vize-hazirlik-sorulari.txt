@@ -1,0 +1,658 @@
+BÖLÜM 1: ÇOKTAN SEÇMELİ SORULAR (50 Soru)
+
+1. Which of the following is crucial for working effectively in a team?
+
+A) Avoiding all discussions
+
+B) Active listening and clear communication
+
+C) Working entirely independently without updating others
+
+D) Ignoring team goals
+
+2. When giving constructive feedback, it is best to:
+
+A) Focus on personal traits rather than behavior
+
+B) Be specific, clear, and objective
+
+C) Wait several months before mentioning an issue
+
+D) Blame the entire team publicly
+
+3. What is the first step in resolving a conflict within a software team?
+
+A) Escalating directly to executive management
+
+B) Identifying the root cause of the disagreement
+
+C) Ignoring the conflict until it solves itself
+
+D) Assigning blame to one person
+
+4. Working in a global, cross-cultural team requires:
+
+A) Assuming everyone shares the same cultural norms
+
+B) Cultural awareness and adaptability
+
+C) Using local slang and jargon exclusively
+
+D) Rigid adherence to a single time zone
+
+5. In Pair Programming, what are the two main roles?
+
+A) Manager and Employee
+
+B) Driver and Navigator
+
+C) Tester and Client
+
+D) Coder and Designer
+
+6. Which is a primary advantage of remote work compared to office work?
+
+A) No need for internet connectivity
+
+B) Flexible work environment and reduced commute time
+
+C) Spontaneous in-person hallway conversations
+
+D) Guaranteed zero distractions
+
+7. According to the Agile Manifesto, what is valued over comprehensive documentation?
+
+A) Contract negotiation
+
+B) Working software
+
+C) Following a strict plan
+
+D) Processes and tools
+
+8. Who is responsible for defining and prioritizing the product backlog items in Scrum?
+
+A) Scrum Master
+
+B) Product Owner
+
+C) Lead Developer
+
+D) Project Manager
+
+9. What is the main purpose of Sprint Planning?
+
+A) To test the final product in production
+
+B) To define what can be delivered in the sprint and how that work will be achieved
+
+C) To review team salaries
+
+D) To celebrate the end of a project
+
+10. What is a standard rule for Daily Stand-up meetings?
+
+A) They should last at least two hours
+
+B) Every member details their code line-by-line
+
+C) They should be kept short (around 15 minutes) and focused on quick updates
+
+D) Only managers are allowed to speak
+
+11. The main objective of a Sprint Retrospective is to:
+
+A) Demo the product to customers
+
+B) Inspect how the last sprint went and identify continuous improvements
+
+C) Create marketing materials for the release
+
+D) Assign grades to developers
+
+12. How does Kanban primarily differ from Scrum?
+
+A) Kanban uses fixed-length sprints, while Scrum does not
+
+B) Kanban focuses on continuous flow and WIP (Work in Progress) limits rather than time-boxed sprints
+
+C) Scrum does not allow task updates
+
+D) Kanban requires a Scrum Master
+
+13. When writing a professional business email, the subject line should be:
+
+A) Left completely blank
+
+B) Clear, concise, and relevant to the email body
+
+C) Written entirely in CAPITAL LETTERS WITH EXCLAMATION MARKS
+
+D) A copy of the entire email body
+
+14. An effective meeting agenda should be sent:
+
+A) During the meeting
+
+B) In advance so participants can prepare
+
+C) One week after the meeting ends
+
+D) Only if someone asks for it
+
+15. When explaining technical ideas to non-technical stakeholders, you should:
+
+A) Use dense jargon to sound knowledgeable
+
+B) Use simple language, analogies, and focus on business values
+
+C) Avoid answering questions directly
+
+D) Show complex source code files on screen
+
+16. Which practice aligns with proper workplace chat etiquette (e.g., Slack, Teams)?
+
+A) Sending "Hi" and waiting 10 minutes before stating your question
+
+B) Using threads to keep conversations organized
+
+C) Tagging @channel for non-urgent personal announcements
+
+D) Expecting immediate replies 24/7
+
+17. What is a suitable topic for small talk in a professional English environment?
+
+A) Highly controversial political opinions
+
+B) Personal salary details
+
+C) Weather, travel, or weekend plans
+
+D) Confidential company financials
+
+18. What helps build confidence when presenting technical ideas?
+
+A) Reading text directly from slides with your back to the audience
+
+B) Thorough preparation, clear structure, and practice
+
+C) Memorizing source code lines
+
+D) Speaking as fast as possible
+
+19. Which section of a CV highlights your previous job responsibilities and achievements?
+
+A) Education
+
+B) Work Experience / Professional History
+
+C) References
+
+D) Personal Hobbies
+
+20. To optimize a LinkedIn profile for recruiters, you should have:
+
+A) A clear professional photo, compelling headline, and summary of skills
+
+B) A random avatar and no listed contact information
+
+C) Only your name without any details
+
+D) A list of your favorite video games
+
+21. Before going into a job interview, it is important to:
+
+A) Research the company, its products, and mission
+
+B) Avoid reading the job description
+
+C) Arrive 30 minutes late to show you are busy
+
+D) Refuse to answer questions about past work
+
+22. In the STAR method for interview questions, what does the letter "T" stand for?
+
+A) Team
+
+B) Task
+
+C) Time
+
+D) Technology
+
+23. What is a primary benefit of completing an internship?
+
+A) Instant executive promotion
+
+B) Gaining practical, real-world industry experience and networking
+
+C) Guarantee of never having to work again
+
+D) Skipping university graduation requirements
+
+24. A major advantage of freelancing is flexibility, whereas a common drawback is:
+
+A) Guaranteed fixed monthly salary
+
+B) Income instability and lack of company benefits
+
+C) Excessive corporate bureaucracy
+
+D) Having a mandatory physical office
+
+25. Compared to a large corporate company, a startup environment typically offers:
+
+A) Rigid structure and highly defined narrow roles
+
+B) High adaptability, fast pacing, and multi-role exposure
+
+C) Slow decision-making processes
+
+D) Decades of financial stability
+
+26. Company culture refers to:
+
+A) The architecture of the corporate headquarters
+
+B) The shared values, attitudes, and behaviors within an organization
+
+C) The hardware operating system used by developers
+
+D) The price of company stock
+
+27. On your first day at work, it is recommended to:
+
+A) Skip team introductions
+
+B) Be punctual, listen attentively, and ask relevant clarifying questions
+
+C) Try to refactor the entire codebase immediately
+
+D) Criticize existing legacy projects
+
+28. Maintaining a good work-life balance in tech helps prevent:
+
+A) Code compilation
+
+B) Professional burnout and chronic stress
+
+C) Higher productivity
+
+D) Career growth
+
+29. What is a common daily activity for a Software Engineer?
+
+A) Writing code, reviewing pull requests, and attending stand-ups
+
+B) Managing physical warehouse shipments exclusively
+
+C) Setting tax rates for international sales
+
+D) Designing print brochures for retail stores
+
+30. A good mentor in a tech company primarily helps you by:
+
+A) Doing all your assigned tasks for you
+
+B) Providing guidance, feedback, and career insights
+
+C) Reporting your minor mistakes to executive HR
+
+D) Approving your vacation without manager permission
+
+31. The debate surrounding "Will AI Take Our Jobs?" generally highlights:
+
+A) Complete immediate replacement of all human labor
+
+B) Automation of routine tasks alongside the creation of new specialized roles
+
+C) AI replacing basic arithmetic only
+
+D) No impact on any industry
+
+32. Digital privacy in everyday life involves:
+
+A) Sharing passwords publicly on social media
+
+B) Protecting personal data through strong passwords, encryption, and awareness
+
+C) Using public Wi-Fi networks without security measures
+
+D) Allowing every mobile app unlimited access to location data
+
+33. What is a negative effect of excessive social media consumption?
+
+A) Increased focus and long-term memory
+
+B) Reduced attention span and potential mental fatigue
+
+C) Automatic learning of new programming languages
+
+D) Faster internet speed
+
+34. What is the primary characteristic of "Fake News" and misinformation?
+
+A) Verified facts published by peer-reviewed journals
+
+B) Intentionally false or misleading information spread to deceive or create sensation
+
+C) Official press releases from government statistics agencies
+
+D) Standard software documentation updates
+
+35. The term "Digital Divide" refers to:
+
+A) The split between frontend and backend software development
+
+B) The gap between demographics/regions with access to modern tech/internet and those without
+
+C) The mathematical division operation performed by a computer CPU
+
+D) Upgrading hardware from 32-bit to 64-bit systems
+
+36. Active listening in team collaboration means:
+
+A) Preparing your reply while the other person is speaking
+
+B) Fully focusing, understanding, responding, and remembering what is said
+
+C) Interrupting immediately when you disagree
+
+D) Taking notes on unrelated tasks
+
+37. Which artifact in Scrum contains the prioritized list of everything that might be needed in the product?
+
+A) Sprint Backlog
+
+B) Product Backlog
+
+C) Increment
+
+D) Burndown Chart
+
+38. What is the main focus of asynchronous communication in remote teams?
+
+A) Expecting an instant reply to every message
+
+B) Communication that doesn’t require both parties to be present at the exact same time
+
+C) Holding video meetings for every minor question
+
+D) Communicating only via physical letters
+
+39. In the STAR interview technique, "R" stands for:
+
+A) Requirement
+
+B) Result
+
+C) Review
+
+D) Reason
+
+40. What is a pull request (PR) review primarily used for in software development?
+
+A) Calculating payroll budgets
+
+B) Checking code quality, sharing knowledge, and finding bugs before merging
+
+C) Interviewing new candidates for job openings
+
+D) Designing marketing banners
+
+41. Which of the following is an ethical concern regarding Artificial Intelligence?
+
+A) Algorithmic bias and lack of transparency
+
+B) High refresh rate of computer displays
+
+C) High download speeds of fiber optics
+
+D) Syntax highlight color schemes
+
+42. Which term describes working with two programmers at one workstation?
+
+A) Double Coding
+
+B) Pair Programming
+
+C) Parallel Processing
+
+D) Dual Management
+
+43. A retrospective meeting typically answers three questions: What went well? What didn't go well? and...
+
+A) What is the total cost of the project?
+
+B) What can we improve in the next sprint?
+
+C) Who should be fired?
+
+D) What is the market value of our company?
+
+44. What should you avoid including in a professional email?
+
+A) Clear call to action
+
+B) Professional greeting and sign-off
+
+C) Emotional outbursts and informal slang in formal inquiries
+
+D) Clear bullet points for key information
+
+45. What does WIP stand for in Kanban methodology?
+
+A) Work In Progress
+
+B) Work In Plan
+
+C) Web Integration Platform
+
+D) Weekly Inspection Process
+
+46. Which strategy helps mitigate digital privacy risks online?
+
+A) Using two-factor authentication (2FA)
+
+B) Reusing one simple password across all websites
+
+C) Clicking unverified links in phishing emails
+
+D) Disabling firewall protections
+
+47. In a technical presentation, what is the role of visual aids (slides)?
+
+A) To contain every single word the speaker says
+
+B) To support and enhance key concepts visually
+
+C) To distract the audience from the speaker
+
+D) To replace the speaker entirely
+
+48. Why is work-life balance critical for software developers?
+
+A) It eliminates the need to write unit tests
+
+B) It helps maintain long-term mental health, creativity, and productivity
+
+C) It guarantees a salary raise every month
+
+D) It prevents code merge conflicts
+
+49. An ideal professional response to constructive feedback is:
+
+A) Defending yourself aggressively
+
+B) Listening openly, asking clarifying questions, and reflecting on how to improve
+
+C) Ignoring the feedback completely
+
+D) Resigning immediately
+
+50. Cross-cultural teams benefit most from:
+
+A) Diverse perspectives, creative problem-solving, and international insights
+
+B) Standardizing a single national mindset
+
+C) Avoiding all non-verbal communication
+
+D) Eliminating team discussions
+BÖLÜM 2: KLASİK / BOŞLUK DOLDURMA / DOĞRU-YANLIŞ (30 Soru)
+A. Boşluk Doldurma Soruları (1-10)
+
+Aşağıdaki cümlelerde boş bırakılan yerleri uygun terimlerle tamamlayınız.
+
+    In Scrum, the ____________ is responsible for removing roadblocks and facilitating team ceremonies.
+
+    In the STAR method, the four components are Situation, ____________, Action, and Result.
+
+    The gap between individuals with internet access and those without is called the ____________ Divide.
+
+    Working at the same computer screen with one developer writing code and the other reviewing is known as ____________ Programming.
+
+    In Agile, a time-boxed iteration during which specific work must be completed is called a ____________.
+
+    A concise overview of your professional qualifications placed at the top of a CV is often referred to as a ____________ Summary.
+
+    Kanban board columns limit ____________ (WIP) to prevent team overload.
+
+    The practice of securing accounts using both a password and an additional verification step is called ____________ Authentication (2FA).
+
+    False or misleading information spread intentionally is categorized as ____________.
+
+    A structured meeting where a team reflects on a completed sprint to improve processes is called a Sprint ____________.
+
+B. Doğru / Yanlış Soruları (11-20)
+
+Cümlelerin doğru mu (D) yoksa yanlış mı (Y) olduğunu belirtiniz.
+
+    [  ] In Scrum, the Daily Stand-up meeting should typically last around 60 minutes.
+
+    [  ] Non-technical stakeholders appreciate complex technical jargon during presentations.
+
+    [  ] Pair Programming consists of two roles: the Driver and the Navigator.
+
+    [  ] The Agile Manifesto values following a rigid plan over responding to change.
+
+    [  ] Using simple, reused passwords across multiple platforms improves digital privacy.
+
+    [  ] Continuous feedback helps software teams identify issues early in the development cycle.
+
+    [  ] Freelancing provides guaranteed fixed income regardless of market demand or client projects.
+
+    [  ] The Product Owner is responsible for maintaining and prioritizing the Product Backlog.
+
+    [  ] Workplace chat etiquette involves using clear thread replies to keep channels organized.
+
+    [  ] Overworking continuously without breaks enhances long-term productivity and avoids burnout.
+
+C. Klasik / Açık Uçlu Sorular (21-30)
+
+    Explain the primary differences between Scrum and Kanban methodologies.
+
+    What are the key benefits of Pair Programming in software engineering?
+
+    Describe the four steps of the STAR method used in job interviews.
+
+    How can a software engineer effectively explain a technical problem to non-technical stakeholders?
+
+    List three essential strategies for protecting digital privacy in personal life.
+
+    What is the main goal of a Sprint Retrospective meeting?
+
+    Compare working in a Tech Startup vs. a Large Corporate Company in terms of environment and career growth.
+
+    What is the "Digital Divide," and why is it a significant societal issue?
+
+    What steps should be taken to resolve a technical conflict between two team members professionally?
+
+    Why is Work-Life Balance important for software professionals, and how can it be maintained?
+
+CEVAP ANAHTARI
+Bölüm 1: Çoktan Seçmeli Cevaplar
+
+    B | 2. B | 3. B | 4. B | 5. B | 6. B | 7. B | 8. B | 9. B | 10. C
+
+    B | 12. B | 13. B | 14. B | 15. B | 16. B | 17. C | 18. B | 19. B | 20. A
+
+    A | 22. B | 23. B | 24. B | 25. B | 26. B | 27. B | 28. B | 29. A | 30. B
+
+    B | 32. B | 33. B | 34. B | 35. B | 36. B | 37. B | 38. B | 39. B | 40. B
+
+    A | 42. B | 43. B | 44. C | 45. A | 46. A | 47. B | 48. B | 49. B | 50. A
+
+Bölüm 2: Boşluk Doldurma Cevapları
+
+    Scrum Master
+
+    Task
+
+    Digital
+
+    Pair
+
+    Sprint
+
+    Professional / Career
+
+    Work In Progress
+
+    Two-Factor
+
+    Misinformation / Disinformation / Fake News
+
+    Retrospective
+
+Bölüm 2: Doğru / Yanlış Cevapları
+
+    Y (Daily Stand-up yaklaşık 15 dakika sürmelidir.)
+
+    Y (Teknik olmayan kişilere basit ve anlaşılır dille anlatım yapılmalıdır.)
+
+    D
+
+    Y (Agile Manifesto değişime yanıt vermeyi plan takip etmeye tercih eder.)
+
+    Y (Şifrelerin tekrar kullanımı güvenlik riski oluşturur.)
+
+    D
+
+    Y (Freelance çalışmada gelir garantisi yoktur, projeye göre değişir.)
+
+    D
+
+    D
+
+    Y (Aşırı çalışma tükenmişliğe (burnout) yol açar, uzun vadede verimi düşürür.)
+
+Bölüm 2: Klasik Soru Yanıt İpuçları
+
+    21. Scrum vs Kanban: Scrum zaman sınırlı (time-boxed) sprint'ler ve belirli roller (PO, SM) kullanırken; Kanban sürekli akışa (continuous flow) ve WIP (yapılmakta olan iş) limitlerine odaklanır.
+
+    22. Pair Programming Yararları: Kod kalitesini artırır, hataları anında yakalar, bilgi paylaşımını sağlar ve problem çözmeyi hızlandırır.
+
+    23. STAR Yöntemi:
+
+        Situation (Durum)
+
+        Task (Görev)
+
+        Action (Eylem)
+
+        Result (Sonuç)
+
+    24. Teknik Olmayanlara Anlatım: Teknik terimlerden (jargon) kaçınmak, günlük hayat benzetmeleri (analogies) kullanmak ve iş değerine (business value) odaklanmak gerekir.
+
+    25. Dijital Gizlilik Stratejileri: Güçlü ve benzersiz şifreler kullanmak, İki Faktörlü Doğrulama (2FA) etkinleştirmek ve kamuya açık Wi-Fi ağlarında dikkatli olmak / VPN kullanmak.
+
+    26. Sprint Retrospective Amacı: Geçtiğimiz sprint boyunca nelerin iyi gittiğini, nelerin geliştirilmesi gerektiğini analiz edip süreçleri sürekli iyileştirmektir.
+
+    27. Startup vs Corporate: Startup'lar daha esnek, hızlı karar alınan ama belirsizliği yüksek ortamlardır. Kurumsal şirketler ise daha düzenli, rolleri net ama bürokrasisi fazla yapılardır.
+
+    28. Digital Divide (Dijital Bölünme): Modern teknolojiye ve internete erişimi olanlar ile olmayanlar arasındaki eşitsizliktir; eğitim ve ekonomik fırsat eşitliğini olumsuz etkiler.
+
+    29. Teknik Çatışma Çözümü: Kişisel saldırmadan kök nedene odaklanmak, aktif dinleme yapmak, veriye/test sonuçlarına dayanarak karar vermek ve gerektiğinde teknik lider görüşü almak.
+
+    30. Work-Life Balance (İş-Yaşam Dengesi): Zihinsel sağlığı korumak, tükenmişliği önlemek ve yaratıcılığı sürdürmek için önemlidir. Mesai saatleri dışında iletişim sınırları koyarak ve mola vererek sağlanır.

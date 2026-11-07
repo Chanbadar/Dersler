@@ -1,0 +1,673 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Genetik Algoritmalar – Hafta 5 Uygulama Notebook'u\n",
+        "\n",
+        "Bu notebook, **İleri Genetik Algoritmalar** konusunu uygulamalı olarak göstermek için hazırlanmıştır.\n",
+        "\n",
+        "Bu içerik şu başlıkları kapsar:\n",
+        "\n",
+        "1. Adaptif mutasyon  \n",
+        "2. Kısıtlı optimizasyon (ceza fonksiyonu yaklaşımı)  \n",
+        "3. Memetik algoritma  \n",
+        "4. Çok amaçlı optimizasyon ve Pareto mantığı  \n",
+        "\n",
+        "Bu notebook, dersteki sunumdaki başlıklarla uyumlu olacak şekilde hazırlanmıştır. fileciteturn0file0"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Problem Tanımı\n",
+        "\n",
+        "Basit bir sürekli optimizasyon problemi üzerinden ilerleyeceğiz.\n",
+        "\n",
+        "Amaç fonksiyonu:\n",
+        "\n",
+        "\\[\n",
+        "f(x) = x \\sin(10\\pi x) + 1\n",
+        "\\]\n",
+        "\n",
+        "Arama aralığı:\n",
+        "\n",
+        "\\[\n",
+        "x \\in [0, 1]\n",
+        "\\]\n",
+        "\n",
+        "Genetik algoritma ile bu fonksiyonun maksimum değerini bulmaya çalışacağız."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "import random\n",
+        "import math\n",
+        "import numpy as np\n",
+        "import matplotlib.pyplot as plt\n",
+        "\n",
+        "random.seed(42)\n",
+        "np.random.seed(42)"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "# Amaç fonksiyonu\n",
+        "def objective(x):\n",
+        "    return x * math.sin(10 * math.pi * x) + 1\n",
+        "\n",
+        "# Fonksiyonu görselleştirelim\n",
+        "xs = np.linspace(0, 1, 500)\n",
+        "ys = [objective(x) for x in xs]\n",
+        "\n",
+        "plt.figure(figsize=(10, 4))\n",
+        "plt.plot(xs, ys)\n",
+        "plt.title(\"Amaç Fonksiyonu\")\n",
+        "plt.xlabel(\"x\")\n",
+        "plt.ylabel(\"f(x)\")\n",
+        "plt.grid(True)\n",
+        "plt.show()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Yardımcı Fonksiyonlar\n",
+        "\n",
+        "Aşağıda temel genetik algoritma için gerekli parçaları tanımlıyoruz:\n",
+        "\n",
+        "- başlangıç popülasyonu oluşturma  \n",
+        "- uygunluk hesaplama  \n",
+        "- turnuva seçimi  \n",
+        "- aritmetik çaprazlama  \n",
+        "- mutasyon  "
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "def create_population(size):\n",
+        "    return [random.uniform(0, 1) for _ in range(size)]\n",
+        "\n",
+        "def fitness(x):\n",
+        "    return objective(x)\n",
+        "\n",
+        "def tournament_selection(population, k=3):\n",
+        "    sampled = random.sample(population, k)\n",
+        "    sampled = sorted(sampled, key=fitness, reverse=True)\n",
+        "    return sampled[0]\n",
+        "\n",
+        "def crossover(parent1, parent2):\n",
+        "    alpha = random.random()\n",
+        "    child1 = alpha * parent1 + (1 - alpha) * parent2\n",
+        "    child2 = alpha * parent2 + (1 - alpha) * parent1\n",
+        "    return child1, child2\n",
+        "\n",
+        "def mutate(x, mutation_rate=0.1, mutation_strength=0.1):\n",
+        "    if random.random() < mutation_rate:\n",
+        "        x = x + random.uniform(-mutation_strength, mutation_strength)\n",
+        "    return min(1, max(0, x))"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 1. Temel Genetik Algoritma\n",
+        "\n",
+        "Önce temel sürümü çalıştırıp sonra gelişmiş tekniklerle karşılaştıracağız."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "def run_basic_ga(pop_size=30, generations=50, mutation_rate=0.1):\n",
+        "    population = create_population(pop_size)\n",
+        "    best_history = []\n",
+        "\n",
+        "    for _ in range(generations):\n",
+        "        new_population = []\n",
+        "\n",
+        "        while len(new_population) < pop_size:\n",
+        "            p1 = tournament_selection(population)\n",
+        "            p2 = tournament_selection(population)\n",
+        "            c1, c2 = crossover(p1, p2)\n",
+        "            c1 = mutate(c1, mutation_rate=mutation_rate)\n",
+        "            c2 = mutate(c2, mutation_rate=mutation_rate)\n",
+        "            new_population.extend([c1, c2])\n",
+        "\n",
+        "        population = new_population[:pop_size]\n",
+        "        best = max(population, key=fitness)\n",
+        "        best_history.append(fitness(best))\n",
+        "\n",
+        "    best = max(population, key=fitness)\n",
+        "    return best, fitness(best), best_history"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "best_x, best_fit, history = run_basic_ga()\n",
+        "\n",
+        "print(f\"En iyi çözüm: x = {best_x:.4f}\")\n",
+        "print(f\"Uygunluk değeri: {best_fit:.4f}\")\n",
+        "\n",
+        "plt.figure(figsize=(10, 4))\n",
+        "plt.plot(history)\n",
+        "plt.title(\"Temel GA – Nesillere Göre En İyi Uygunluk\")\n",
+        "plt.xlabel(\"Nesil\")\n",
+        "plt.ylabel(\"En iyi uygunluk\")\n",
+        "plt.grid(True)\n",
+        "plt.show()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 2. Adaptif Mutasyon\n",
+        "\n",
+        "Sunumda anlatıldığı gibi mutasyon oranı sabit olmak zorunda değildir. fileciteturn0file0\n",
+        "\n",
+        "Burada şu mantığı kullanacağız:\n",
+        "\n",
+        "- İlk nesillerde yüksek mutasyon → daha fazla keşif  \n",
+        "- Son nesillerde düşük mutasyon → daha kararlı iyileştirme"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "def adaptive_mutation_rate(generation, max_generations, start=0.30, end=0.02):\n",
+        "    ratio = generation / max_generations\n",
+        "    return start * (1 - ratio) + end * ratio\n",
+        "\n",
+        "def run_adaptive_ga(pop_size=30, generations=50):\n",
+        "    population = create_population(pop_size)\n",
+        "    best_history = []\n",
+        "    mutation_history = []\n",
+        "\n",
+        "    for gen in range(generations):\n",
+        "        current_mutation_rate = adaptive_mutation_rate(gen, generations - 1)\n",
+        "        mutation_history.append(current_mutation_rate)\n",
+        "        new_population = []\n",
+        "\n",
+        "        while len(new_population) < pop_size:\n",
+        "            p1 = tournament_selection(population)\n",
+        "            p2 = tournament_selection(population)\n",
+        "            c1, c2 = crossover(p1, p2)\n",
+        "            c1 = mutate(c1, mutation_rate=current_mutation_rate)\n",
+        "            c2 = mutate(c2, mutation_rate=current_mutation_rate)\n",
+        "            new_population.extend([c1, c2])\n",
+        "\n",
+        "        population = new_population[:pop_size]\n",
+        "        best = max(population, key=fitness)\n",
+        "        best_history.append(fitness(best))\n",
+        "\n",
+        "    best = max(population, key=fitness)\n",
+        "    return best, fitness(best), best_history, mutation_history"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "best_x_adp, best_fit_adp, history_adp, mutation_hist = run_adaptive_ga()\n",
+        "\n",
+        "print(f\"Adaptif GA en iyi çözüm: x = {best_x_adp:.4f}\")\n",
+        "print(f\"Uygunluk değeri: {best_fit_adp:.4f}\")\n",
+        "\n",
+        "plt.figure(figsize=(10, 4))\n",
+        "plt.plot(mutation_hist)\n",
+        "plt.title(\"Adaptif Mutasyon Oranının Nesillere Göre Değişimi\")\n",
+        "plt.xlabel(\"Nesil\")\n",
+        "plt.ylabel(\"Mutasyon oranı\")\n",
+        "plt.grid(True)\n",
+        "plt.show()"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "plt.figure(figsize=(10, 4))\n",
+        "plt.plot(history, label=\"Temel GA\")\n",
+        "plt.plot(history_adp, label=\"Adaptif Mutasyonlu GA\")\n",
+        "plt.title(\"Karşılaştırma: Temel GA vs Adaptif Mutasyon\")\n",
+        "plt.xlabel(\"Nesil\")\n",
+        "plt.ylabel(\"En iyi uygunluk\")\n",
+        "plt.legend()\n",
+        "plt.grid(True)\n",
+        "plt.show()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "### Yorum\n",
+        "\n",
+        "Bu bölümde öğrencilerle şu nokta tartışılabilir:\n",
+        "\n",
+        "- Adaptif mutasyon, erken aşamada çeşitliliği artırır.\n",
+        "- Son aşamada daha küçük değişimler yaparak iyi çözümler etrafında yoğunlaşır.\n",
+        "- Bu yüzden bazı problemlerde sabit mutasyona göre daha iyi sonuç verebilir."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 3. Kısıtlı Optimizasyon\n",
+        "\n",
+        "Gerçek problemlerde genellikle yalnızca amaç fonksiyonu değil, bazı **kısıtlar** da vardır. Sunumda bu durum ceza fonksiyonları ile açıklanmıştır. fileciteturn0file0\n",
+        "\n",
+        "Örnek kısıt:\n",
+        "\n",
+        "\\[\n",
+        "x \\leq 0.8\n",
+        "\\]\n",
+        "\n",
+        "Yani çözüm 0.8'den büyükse ceza uygulanacak."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "def constrained_fitness(x, penalty_weight=10):\n",
+        "    value = objective(x)\n",
+        "    penalty = 0\n",
+        "\n",
+        "    # Kısıt: x <= 0.8\n",
+        "    if x > 0.8:\n",
+        "        penalty = penalty_weight * (x - 0.8)\n",
+        "\n",
+        "    return value - penalty\n",
+        "\n",
+        "def tournament_selection_constrained(population, k=3):\n",
+        "    sampled = random.sample(population, k)\n",
+        "    sampled = sorted(sampled, key=constrained_fitness, reverse=True)\n",
+        "    return sampled[0]\n",
+        "\n",
+        "def run_constrained_ga(pop_size=30, generations=50, mutation_rate=0.1):\n",
+        "    population = create_population(pop_size)\n",
+        "    best_history = []\n",
+        "\n",
+        "    for _ in range(generations):\n",
+        "        new_population = []\n",
+        "\n",
+        "        while len(new_population) < pop_size:\n",
+        "            p1 = tournament_selection_constrained(population)\n",
+        "            p2 = tournament_selection_constrained(population)\n",
+        "            c1, c2 = crossover(p1, p2)\n",
+        "            c1 = mutate(c1, mutation_rate=mutation_rate)\n",
+        "            c2 = mutate(c2, mutation_rate=mutation_rate)\n",
+        "            new_population.extend([c1, c2])\n",
+        "\n",
+        "        population = new_population[:pop_size]\n",
+        "        best = max(population, key=constrained_fitness)\n",
+        "        best_history.append(constrained_fitness(best))\n",
+        "\n",
+        "    best = max(population, key=constrained_fitness)\n",
+        "    return best, constrained_fitness(best), best_history"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "best_x_cons, best_fit_cons, history_cons = run_constrained_ga()\n",
+        "\n",
+        "print(f\"Kısıtlı problem için en iyi çözüm: x = {best_x_cons:.4f}\")\n",
+        "print(f\"Cezalı uygunluk değeri: {best_fit_cons:.4f}\")\n",
+        "print(f\"Kısıt sağlanıyor mu? {'Evet' if best_x_cons <= 0.8 else 'Hayır'}\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "plt.figure(figsize=(10, 4))\n",
+        "plt.plot(history_cons)\n",
+        "plt.title(\"Kısıtlı Optimizasyon – Nesillere Göre En İyi Cezalı Uygunluk\")\n",
+        "plt.xlabel(\"Nesil\")\n",
+        "plt.ylabel(\"En iyi cezalı uygunluk\")\n",
+        "plt.grid(True)\n",
+        "plt.show()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "### Yorum\n",
+        "\n",
+        "Burada temel fikir şudur:\n",
+        "\n",
+        "- Kısıtı ihlal eden çözümler tamamen silinmek zorunda değildir.\n",
+        "- Ancak ceza aldığı için seçilme ihtimali azalır.\n",
+        "- Böylece algoritma zamanla geçerli çözümlere yönelir."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 4. Memetik Algoritma\n",
+        "\n",
+        "Memetik algoritma = **Genetik Algoritma + Yerel Arama** yaklaşımıdır. fileciteturn0file0\n",
+        "\n",
+        "Yani:\n",
+        "\n",
+        "- GA çözüm uzayında genel arama yapar.\n",
+        "- Yerel arama ise iyi çözümleri biraz daha iyileştirmeye çalışır."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "def local_search(x, step=0.01, tries=20):\n",
+        "    best_x = x\n",
+        "    best_f = fitness(x)\n",
+        "\n",
+        "    for _ in range(tries):\n",
+        "        candidate = best_x + random.uniform(-step, step)\n",
+        "        candidate = min(1, max(0, candidate))\n",
+        "        candidate_f = fitness(candidate)\n",
+        "\n",
+        "        if candidate_f > best_f:\n",
+        "            best_x = candidate\n",
+        "            best_f = candidate_f\n",
+        "\n",
+        "    return best_x\n",
+        "\n",
+        "def run_memetic_algorithm(pop_size=30, generations=50, mutation_rate=0.1):\n",
+        "    population = create_population(pop_size)\n",
+        "    best_history = []\n",
+        "\n",
+        "    for _ in range(generations):\n",
+        "        new_population = []\n",
+        "\n",
+        "        while len(new_population) < pop_size:\n",
+        "            p1 = tournament_selection(population)\n",
+        "            p2 = tournament_selection(population)\n",
+        "            c1, c2 = crossover(p1, p2)\n",
+        "            c1 = mutate(c1, mutation_rate=mutation_rate)\n",
+        "            c2 = mutate(c2, mutation_rate=mutation_rate)\n",
+        "\n",
+        "            # Yerel arama uygulanıyor\n",
+        "            c1 = local_search(c1)\n",
+        "            c2 = local_search(c2)\n",
+        "\n",
+        "            new_population.extend([c1, c2])\n",
+        "\n",
+        "        population = new_population[:pop_size]\n",
+        "        best = max(population, key=fitness)\n",
+        "        best_history.append(fitness(best))\n",
+        "\n",
+        "    best = max(population, key=fitness)\n",
+        "    return best, fitness(best), best_history"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "best_x_mem, best_fit_mem, history_mem = run_memetic_algorithm()\n",
+        "\n",
+        "print(f\"Memetik algoritma en iyi çözüm: x = {best_x_mem:.4f}\")\n",
+        "print(f\"Uygunluk değeri: {best_fit_mem:.4f}\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "plt.figure(figsize=(10, 4))\n",
+        "plt.plot(history, label=\"Temel GA\")\n",
+        "plt.plot(history_mem, label=\"Memetik Algoritma\")\n",
+        "plt.title(\"Karşılaştırma: Temel GA vs Memetik Algoritma\")\n",
+        "plt.xlabel(\"Nesil\")\n",
+        "plt.ylabel(\"En iyi uygunluk\")\n",
+        "plt.legend()\n",
+        "plt.grid(True)\n",
+        "plt.show()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "### Yorum\n",
+        "\n",
+        "Memetik algoritmalar çoğu zaman daha hızlı iyileşme gösterebilir çünkü:\n",
+        "\n",
+        "- GA iyi bölgeleri bulur,\n",
+        "- yerel arama ise bu bölgede daha iyi çözümler keşfeder.\n",
+        "\n",
+        "Ancak yerel arama eklendiği için işlem maliyeti artabilir."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 5. Çok Amaçlı Optimizasyon\n",
+        "\n",
+        "Bu bölümde tek bir amaç yerine iki amacı aynı anda ele alacağız. Sunumda bu konu Pareto optimum yaklaşımı ile verilmiştir. fileciteturn0file0\n",
+        "\n",
+        "Örnek iki amaç:\n",
+        "\n",
+        "1. \\( f_1(x) = x \\sin(10\\pi x) + 1 \\)  → maksimize edilsin  \n",
+        "2. \\( f_2(x) = x \\) → minimize edilsin  \n",
+        "\n",
+        "Burada daha yüksek performans isterken aynı zamanda daha küçük x değeri de istemiş oluyoruz. Bu iki hedef bazen birbiriyle çatışabilir."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "def objective1(x):\n",
+        "    return x * math.sin(10 * math.pi * x) + 1\n",
+        "\n",
+        "def objective2(x):\n",
+        "    return x  # minimize etmek istiyoruz\n",
+        "\n",
+        "def dominates(a, b):\n",
+        "    # a, b = (x, f1, f2)\n",
+        "    # f1 maximize, f2 minimize\n",
+        "    better_or_equal = (a[1] >= b[1]) and (a[2] <= b[2])\n",
+        "    strictly_better = (a[1] > b[1]) or (a[2] < b[2])\n",
+        "    return better_or_equal and strictly_better\n",
+        "\n",
+        "def pareto_front(population):\n",
+        "    evaluated = [(x, objective1(x), objective2(x)) for x in population]\n",
+        "    front = []\n",
+        "\n",
+        "    for candidate in evaluated:\n",
+        "        dominated = False\n",
+        "        for other in evaluated:\n",
+        "            if dominates(other, candidate):\n",
+        "                dominated = True\n",
+        "                break\n",
+        "        if not dominated:\n",
+        "            front.append(candidate)\n",
+        "    return front\n",
+        "\n",
+        "population = create_population(100)\n",
+        "front = pareto_front(population)\n",
+        "\n",
+        "print(f\"Pareto ön cephesindeki çözüm sayısı: {len(front)}\")\n",
+        "front[:10]"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "all_x = population\n",
+        "all_f1 = [objective1(x) for x in all_x]\n",
+        "all_f2 = [objective2(x) for x in all_x]\n",
+        "\n",
+        "front_sorted = sorted(front, key=lambda t: t[2])\n",
+        "front_f1 = [p[1] for p in front_sorted]\n",
+        "front_f2 = [p[2] for p in front_sorted]\n",
+        "\n",
+        "plt.figure(figsize=(8, 6))\n",
+        "plt.scatter(all_f2, all_f1, alpha=0.5, label=\"Tüm çözümler\")\n",
+        "plt.plot(front_f2, front_f1, marker=\"o\", label=\"Pareto ön cephesi\")\n",
+        "plt.title(\"Çok Amaçlı Optimizasyon – Pareto Ön Cephesi\")\n",
+        "plt.xlabel(\"Amaç 2: x (küçük olması isteniyor)\")\n",
+        "plt.ylabel(\"Amaç 1: f1(x) (büyük olması isteniyor)\")\n",
+        "plt.legend()\n",
+        "plt.grid(True)\n",
+        "plt.show()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "### Yorum\n",
+        "\n",
+        "Pareto yaklaşımında tek bir “en iyi” çözüm olmayabilir. Bunun yerine:\n",
+        "\n",
+        "- bir çözüm başka bir çözüme göre bir amaçta daha iyi,\n",
+        "- ama diğer amaçta daha kötü olabilir.\n",
+        "\n",
+        "Bu yüzden karar verici, Pareto ön cephesindeki çözümler arasından ihtiyaca göre seçim yapar."
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 6. Genel Sonuç Karşılaştırması"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "results = {\n",
+        "    \"Temel GA\": best_fit,\n",
+        "    \"Adaptif Mutasyonlu GA\": best_fit_adp,\n",
+        "    \"Kısıtlı GA (cezalı)\": best_fit_cons,\n",
+        "    \"Memetik Algoritma\": best_fit_mem\n",
+        "}\n",
+        "\n",
+        "for name, value in results.items():\n",
+        "    print(f\"{name:<28} -> {value:.4f}\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "names = list(results.keys())\n",
+        "values = list(results.values())\n",
+        "\n",
+        "plt.figure(figsize=(10, 4))\n",
+        "plt.bar(names, values)\n",
+        "plt.title(\"Yöntemlerin Sonuç Karşılaştırması\")\n",
+        "plt.ylabel(\"En iyi uygunluk / cezalı uygunluk\")\n",
+        "plt.xticks(rotation=15)\n",
+        "plt.grid(axis=\"y\")\n",
+        "plt.show()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 7. Ders İçi Tartışma Soruları\n",
+        "\n",
+        "1. Adaptif mutasyon her problemde sabit mutasyondan daha iyi midir?  \n",
+        "2. Ceza fonksiyonu çok büyük seçilirse ne olur?  \n",
+        "3. Yerel arama her zaman memetik algoritmayı iyileştirir mi?  \n",
+        "4. Çok amaçlı optimizasyonda neden tek bir optimum çözüm olmayabilir?  \n",
+        "5. Gerçek hayatta hangi problemler çok amaçlı optimizasyona örnek verilebilir?"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 8. Ödev Fikri\n",
+        "\n",
+        "Aşağıdaki değişikliklerden birini yapıp sonuçları inceleyiniz:\n",
+        "\n",
+        "- Popülasyon büyüklüğünü değiştirin\n",
+        "- Mutasyon gücünü artırın / azaltın\n",
+        "- Kısıtı \\(x \\leq 0.8\\) yerine \\(x \\leq 0.6\\) yapın\n",
+        "- Yerel arama adım büyüklüğünü değiştirin\n",
+        "- Çok amaçlı optimizasyonda ikinci amacı farklı tanımlayın\n",
+        "\n",
+        "Ardından sonuçları kısa bir yorum ile raporlayın."
+      ]
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Python 3",
+      "language": "python",
+      "name": "python3"
+    },
+    "language_info": {
+      "name": "python",
+      "version": "3.11"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
