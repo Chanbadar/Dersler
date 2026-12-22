@@ -1,0 +1,68 @@
+name: hafta7
+services:
+  mesaj-aracisi:
+    image: rabbitmq:4.1-management
+    hostname: hafta7-rabbit
+    environment:
+      RABBITMQ_DEFAULT_USER: ders
+      RABBITMQ_DEFAULT_PASS: hafta7-yerel
+    ports:
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - mesaj-verisi:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  kayit:
+    build: .
+    command: ["python", "-m", "kayit.app"]
+    environment:
+      DB_PATH: /data/kayit.sqlite
+      PORT: "8080"
+      BROKER_HOST: mesaj-aracisi
+      BROKER_USER: ders
+      BROKER_PASSWORD: hafta7-yerel
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - kayit-verisi:/data
+    depends_on:
+      mesaj-aracisi:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health',timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  bildirim:
+    build: .
+    command: ["python", "-m", "bildirim.app"]
+    environment:
+      DB_PATH: /data/bildirim.sqlite
+      PORT: "8081"
+      BROKER_HOST: mesaj-aracisi
+      BROKER_USER: ders
+      BROKER_PASSWORD: hafta7-yerel
+      ISLEM_GECIKMESI: "1"
+      MAX_RETRY: "3"
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - bildirim-verisi:/data
+    depends_on:
+      mesaj-aracisi:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8081/health',timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+volumes:
+  kayit-verisi:
+  bildirim-verisi:
+  mesaj-verisi:

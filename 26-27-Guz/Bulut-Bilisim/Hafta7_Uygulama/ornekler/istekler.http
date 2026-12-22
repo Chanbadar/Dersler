@@ -1,0 +1,50 @@
+@kayit = http://localhost:8080
+@bildirim = http://localhost:8081
+
+### Etkinlikler
+GET {{kayit}}/etkinlikler
+
+### Başarılı kayıt: kimlikleri ve bildirimIsId değerini yanıttan alın.
+POST {{kayit}}/kayitlar
+Content-Type: application/json
+
+{"etkinlikId":42,"katilimciId":108}
+
+### Aynı katılımcı tekrar: 409
+POST {{kayit}}/kayitlar
+Content-Type: application/json
+
+{"etkinlikId":42,"katilimciId":108}
+
+### Eksik alan: 400
+POST {{kayit}}/kayitlar
+Content-Type: application/json
+
+{"etkinlikId":42}
+
+### Etkinlik yok: 404
+POST {{kayit}}/kayitlar
+Content-Type: application/json
+
+{"etkinlikId":999,"katilimciId":108}
+
+### Kapalı etkinlik: 409
+POST {{kayit}}/kayitlar
+Content-Type: application/json
+
+{"etkinlikId":44,"katilimciId":108}
+
+### Yanıttaki kayitId ile değiştirin
+GET {{kayit}}/kayitlar/1
+
+### Aktarım kuyruğu; tamamlanan bildirimlerle aynı şey değildir
+GET {{kayit}}/outbox
+
+### Bildirim sonuçları
+GET {{bildirim}}/sonuclar
+
+### Aynı işin yeniden gönderilmesi: kayitId ile değiştirin
+POST {{kayit}}/kayitlar/1/bildirimi-tekrarla
+
+### İsteğe bağlı gerçek onay kaybı: sonra YENİ katılımcıyla kayıt oluşturun
+POST {{bildirim}}/deneyler/onay-oncesi-kapanma

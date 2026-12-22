@@ -1,0 +1,25 @@
+=== 1) Sınıf ve nesne ===
+Toyota | hız: 0 km/s
+Fiat | hız: 0 km/s
+=== 2) Yapıcı ===
+Markasız | hız: 0 km/s
+=== 3) Metot ve referans ===
+Toyota | hız: 50 km/s
+Fiat | hız: 0 km/s
+Toyota | hız: 70 km/s
+=== 4) Sarmallama ===
+Toyota | hız: 200 km/s
+Toyota | hız: 0 km/s
+=== 5) Kalıtım ===
+Togg | hız: 30 km/s
+Togg şarj: %80
+=== 6) Çok biçimlilik ===
+Toyota: Bip bip!
+Fiat: Bip bip!
+Togg: Bip! (sessiz motor)
+=== 7) Soyut sınıf ===
+Opel | hız: 40 km/s
+Opel: Bip bip!
+=== 8) Arayüz ===
+Togg şarj oldu: %100
+Telefon şarj oldu: %100

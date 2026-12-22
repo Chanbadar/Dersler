@@ -1,0 +1,16 @@
+{
+  "name": "ndp-hafta8-araba",
+  "version": "2.0.0",
+  "private": true,
+  "description": "8. hafta: Araba sınıfı ile beş dilde nesneye dayalı programlama",
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build:adimlar": "tsc -p adimlar/typescript",
+    "build": "tsc -p typescript",
+    "start": "node typescript/dist/araba.js",
+    "build:cozum": "tsc -p cozumler/typescript",
+    "start:cozum": "node cozumler/typescript/dist/araba_cozum.js"
+  }
+}

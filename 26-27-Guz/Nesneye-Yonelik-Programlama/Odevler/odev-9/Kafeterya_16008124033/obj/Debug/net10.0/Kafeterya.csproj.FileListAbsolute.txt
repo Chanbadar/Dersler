@@ -1,0 +1,15 @@
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/bin/Debug/net10.0/Kafeterya
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/bin/Debug/net10.0/Kafeterya.deps.json
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/bin/Debug/net10.0/Kafeterya.runtimeconfig.json
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/bin/Debug/net10.0/Kafeterya.dll
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/bin/Debug/net10.0/Kafeterya.pdb
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/obj/Debug/net10.0/Kafeterya.GeneratedMSBuildEditorConfig.editorconfig
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/obj/Debug/net10.0/Kafeterya.AssemblyInfoInputs.cache
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/obj/Debug/net10.0/Kafeterya.AssemblyInfo.cs
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/obj/Debug/net10.0/Kafeterya.csproj.CoreCompileInputs.cache
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/obj/Debug/net10.0/Kafeterya.sourcelink.json
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/obj/Debug/net10.0/Kafeterya.dll
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/obj/Debug/net10.0/refint/Kafeterya.dll
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/obj/Debug/net10.0/Kafeterya.pdb
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/obj/Debug/net10.0/Kafeterya.genruntimeconfig.cache
+/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-9/Kafeterya_16008124033/obj/Debug/net10.0/ref/Kafeterya.dll

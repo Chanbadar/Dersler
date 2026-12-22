@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "strict": true,
+    "noEmitOnError": true,
+    "noImplicitOverride": true,
+    "outDir": "dist"
+  },
+  "include": ["araba_cozum.ts"]
+}

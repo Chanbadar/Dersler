@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "xYUsUloHB7k=",
+  "success": true,
+  "projectFilePath": "/home/arch/Dersler/26-27-Guz/Nesneye-Yonelik-Programlama/Odevler/odev-10/odev-10.csproj",
+  "expectedPackageFiles": [
+    "/home/arch/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.14/microsoft.aspnetcore.app.ref.10.0.14.nupkg.sha512"
+  ],
+  "logs": []
+}
